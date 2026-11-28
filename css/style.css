@@ -1,6 +1,6 @@
 /* ==========================================================================
-   《诸侯纷争与变法运动》 · 燕云十六声 × 历史博物志 视觉系统 (style.css)
-   配色：玄漆墨底 (#0c0b09) · 鎏金细线 (#c2a46e) · 宣纸档案 (#efe5d0) · 朱砂印泥 (#9e2a22)
+   《诸侯纷争与变法运动》 · 课件视觉样式系统 (style.css)
+   配色：深墨底 (#0c0b09) · 淡金细线 (#c2a46e) · 纸质史料卡 (#efe5d0) · 朱砂印泥 (#9e2a22)
    ========================================================================== */
 
 @font-face {
@@ -174,7 +174,7 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
   font-weight: 600;
 }
 
-/* ==================== 右侧燕云式悬浮竖向导航轨 ==================== */
+/* ==================== 右侧悬浮竖向导航轨 ==================== */
 .right-rail {
   position: fixed;
   top: 0;
@@ -461,7 +461,7 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
 .huaxia-pulse { animation: hxBreath 4s ease-in-out infinite alternate; }
 @keyframes hxBreath { from { opacity: 0.65; } to { opacity: 1; } }
 
-/* 左侧时代纪事羊皮纸/玄漆悬浮面板 */
+/* 左侧时代纪事悬浮面板 */
 .era-card {
   position: absolute;
   left: 28px;
@@ -1345,7 +1345,7 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
 .well-cell.pub-weeds { background: #595349; color: #b8afa0; border-style: dashed; }
 .well-cell.private-law { background: #8f412e; color: #ffefe8; border-color: #e6b873; }
 
-/* ==================== 底部燕云式 RPG 人物跨时空问对台 ==================== */
+/* ==================== 底部人物跨时空问对台 ==================== */
 .npc-dialogue-dock {
   position: fixed;
   left: 28px;
