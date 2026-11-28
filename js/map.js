@@ -79,39 +79,39 @@ window.AtlasEngine = (function () {
   /* 疆域多边形定义 */
   const TERRITORIES = {
     early_chunqiu: [
-      { key: 'zhou', label: '周王畿', cx: 526, cy: 386, color: '#d4af63', opacity: 0.34, d: 'M 492,374 L 572,372 L 582,420 L 500,424 Z' },
-      { key: 'zheng', label: '郑', cx: 632, cy: 444, color: '#c44a38', opacity: 0.32, d: 'M 584,394 L 654,392 L 660,456 L 588,452 Z' },
-      { key: 'qi', label: '齐(姜齐)', cx: 816, cy: 238, color: '#4d7c8a', opacity: 0.24, d: 'M 735,212 L 892,190 L 932,252 L 865,328 L 748,318 Z' },
-      { key: 'jin', label: '晋', cx: 528, cy: 276, color: '#6b7d5c', opacity: 0.24, d: 'M 472,198 L 585,188 L 592,348 L 474,362 Z' },
-      { key: 'qin', label: '秦', cx: 274, cy: 368, color: '#7a6348', opacity: 0.24, d: 'M 205,328 L 415,338 L 425,432 L 215,435 Z' },
-      { key: 'chu', label: '楚', cx: 618, cy: 542, color: '#8a4f48', opacity: 0.22, d: 'M 468,495 L 712,488 L 732,625 L 475,632 Z' },
-      { key: 'yan', label: '燕', cx: 702, cy: 118, color: '#5c6b82', opacity: 0.20, d: 'M 632,88 L 782,82 L 788,182 L 638,188 Z' }
+      { key: 'zhou', label: '周王畿', cx: 536, cy: 398, color: '#d4af63', opacity: 0.34, d: 'M 506,384 L 574,380 L 584,418 L 516,428 Z' },
+      { key: 'zheng', label: '郑', cx: 616, cy: 428, color: '#c44a38', opacity: 0.32, d: 'M 578,404 L 648,398 L 664,436 L 650,462 L 590,458 Z' },
+      { key: 'qi', label: '齐(姜齐)', cx: 828, cy: 262, color: '#4d7c8a', opacity: 0.24, d: 'M 706,244 L 780,204 L 852,182 L 912,180 L 936,192 L 918,214 L 866,240 L 856,288 L 816,306 L 754,300 Z' },
+      { key: 'jin', label: '晋', cx: 528, cy: 272, color: '#6b7d5c', opacity: 0.24, d: 'M 468,188 L 548,166 L 598,196 L 608,264 L 598,340 L 540,370 L 478,356 L 462,262 Z' },
+      { key: 'qin', label: '秦', cx: 272, cy: 368, color: '#7a6348', opacity: 0.24, d: 'M 166,332 L 262,306 L 358,318 L 432,342 L 452,384 L 438,412 L 360,436 L 268,442 L 214,430 L 172,402 Z' },
+      { key: 'chu', label: '楚', cx: 614, cy: 546, color: '#8a4f48', opacity: 0.22, d: 'M 486,470 L 600,460 L 700,468 L 744,518 L 736,600 L 640,642 L 538,632 L 490,568 Z' },
+      { key: 'yan', label: '燕', cx: 706, cy: 116, color: '#5c6b82', opacity: 0.2, d: 'M 630,78 L 716,58 L 806,52 L 858,72 L 850,116 L 796,152 L 720,168 L 652,162 Z' }
     ],
     chunqiu5: [
-      { key: 'qi', label: '齐(齐桓公)', cx: 822, cy: 232, color: '#3e8896', opacity: 0.38, hegemon: true, d: 'M 718,202 L 915,180 L 945,255 L 872,345 L 732,332 Z' },
-      { key: 'jin', label: '晋(晋文公)', cx: 536, cy: 262, color: '#6c8c58', opacity: 0.38, hegemon: true, d: 'M 455,165 L 628,162 L 638,368 L 465,375 Z' },
-      { key: 'chu', label: '楚(楚庄王)', cx: 632, cy: 538, color: '#a8463c', opacity: 0.38, hegemon: true, d: 'M 435,468 L 775,458 L 792,652 L 442,655 Z' },
-      { key: 'wu_yue', label: '吴 · 越', cx: 888, cy: 586, color: '#4d8a72', opacity: 0.38, hegemon: true, d: 'M 805,455 L 968,452 L 958,668 L 812,648 Z' },
-      { key: 'qin', label: '秦(秦穆公)', cx: 282, cy: 368, color: '#8c6f48', opacity: 0.28, d: 'M 195,315 L 448,328 L 452,438 L 205,442 Z' },
-      { key: 'zhou', label: '周', cx: 522, cy: 392, color: '#d4af63', opacity: 0.26, d: 'M 500,382 L 568,382 L 572,420 L 504,422 Z' }
+      { key: 'qi', label: '齐(齐桓公)', cx: 826, cy: 250, color: '#3e8896', opacity: 0.38, hegemon: true, d: 'M 696,236 L 772,198 L 846,176 L 906,180 L 930,194 L 912,216 L 860,242 L 850,290 L 810,312 L 738,304 Z' },
+      { key: 'jin', label: '晋(晋文公)', cx: 534, cy: 258, color: '#6c8c58', opacity: 0.38, hegemon: true, d: 'M 452,168 L 548,144 L 608,178 L 620,262 L 612,352 L 540,384 L 464,370 L 444,248 Z' },
+      { key: 'chu', label: '楚(楚庄王)', cx: 620, cy: 556, color: '#a8463c', opacity: 0.38, hegemon: true, d: 'M 452,462 L 600,450 L 722,452 L 782,498 L 792,598 L 700,660 L 558,668 L 464,618 L 438,538 Z' },
+      { key: 'wu_yue', label: '吴 · 越', cx: 888, cy: 540, color: '#4d8a72', opacity: 0.38, hegemon: true, d: 'M 796,462 L 890,452 L 936,478 L 948,540 L 922,610 L 852,646 L 800,606 L 786,528 Z' },
+      { key: 'qin', label: '秦(秦穆公)', cx: 278, cy: 368, color: '#8c6f48', opacity: 0.28, d: 'M 170,318 L 272,296 L 372,310 L 446,332 L 464,386 L 450,418 L 372,442 L 268,448 L 214,436 L 166,408 Z' },
+      { key: 'zhou', label: '周', cx: 516, cy: 384, color: '#d4af63', opacity: 0.26, d: 'M 500,380 L 568,378 L 574,418 L 506,424 Z' }
     ],
     split_jin: [
-      { key: 'zhao', label: '赵', cx: 562, cy: 196, color: '#5b8266', opacity: 0.44, splitNew: true, d: 'M 458,132 L 668,136 L 672,262 L 542,265 L 465,245 Z' },
-      { key: 'wei', label: '魏', cx: 562, cy: 326, color: '#7b6894', opacity: 0.44, splitNew: true, d: 'M 468,252 L 548,268 L 682,276 L 688,386 L 588,382 L 472,368 Z' },
-      { key: 'han', label: '韩', cx: 572, cy: 438, color: '#c46a3b', opacity: 0.44, splitNew: true, d: 'M 522,374 L 664,384 L 668,462 L 528,456 Z' },
-      { key: 'qi', label: '齐(田氏代齐)', cx: 828, cy: 306, color: '#3e8896', opacity: 0.40, splitNew: true, d: 'M 718,205 L 925,182 L 948,262 L 878,358 L 722,345 Z' },
-      { key: 'qin', label: '秦', cx: 276, cy: 368, color: '#6b5b47', opacity: 0.26, d: 'M 185,305 L 455,322 L 458,448 L 195,452 Z' },
-      { key: 'chu', label: '楚', cx: 642, cy: 556, color: '#8f443b', opacity: 0.26, d: 'M 435,478 L 815,472 L 835,668 L 442,665 Z' },
-      { key: 'yan', label: '燕', cx: 735, cy: 112, color: '#526882', opacity: 0.26, d: 'M 642,78 L 855,68 L 832,175 L 652,182 Z' }
+      { key: 'zhao', label: '赵', cx: 560, cy: 194, color: '#5b8266', opacity: 0.44, splitNew: true, d: 'M 446,140 L 566,118 L 652,138 L 672,204 L 640,262 L 560,272 L 480,256 L 440,204 Z' },
+      { key: 'wei', label: '魏', cx: 582, cy: 322, color: '#7b6894', opacity: 0.44, splitNew: true, d: 'M 468,266 L 560,276 L 640,278 L 700,300 L 706,352 L 658,392 L 584,388 L 498,372 L 464,318 Z' },
+      { key: 'han', label: '韩', cx: 590, cy: 424, color: '#c46a3b', opacity: 0.44, splitNew: true, d: 'M 518,378 L 640,374 L 690,404 L 682,452 L 588,466 L 520,452 Z' },
+      { key: 'qi', label: '齐(田氏代齐)', cx: 826, cy: 254, color: '#3e8896', opacity: 0.4, splitNew: true, d: 'M 698,238 L 774,200 L 848,178 L 908,182 L 932,196 L 914,218 L 862,244 L 852,292 L 812,314 L 740,306 Z' },
+      { key: 'qin', label: '秦', cx: 276, cy: 372, color: '#6b5b47', opacity: 0.26, d: 'M 162,300 L 280,282 L 388,300 L 452,336 L 466,392 L 452,424 L 370,450 L 262,456 L 206,442 L 158,406 Z' },
+      { key: 'chu', label: '楚', cx: 632, cy: 562, color: '#8f443b', opacity: 0.26, d: 'M 436,470 L 600,456 L 736,456 L 822,494 L 830,604 L 716,668 L 556,672 L 450,620 L 428,536 Z' },
+      { key: 'yan', label: '燕', cx: 752, cy: 114, color: '#526882', opacity: 0.26, d: 'M 634,74 L 724,54 L 812,50 L 866,72 L 856,116 L 800,152 L 726,170 L 656,164 Z' }
     ],
     warring7: [
-      { key: 'qin', label: '秦', cx: 274, cy: 446, color: '#9e362b', opacity: 0.42, d: 'M 155,275 L 452,292 L 468,408 L 452,535 L 225,548 L 158,432 Z' },
-      { key: 'zhao', label: '赵', cx: 562, cy: 196, color: '#588264', opacity: 0.36, d: 'M 442,124 L 672,128 L 678,262 L 542,265 L 458,242 Z' },
-      { key: 'wei', label: '魏', cx: 582, cy: 328, color: '#796592', opacity: 0.36, d: 'M 472,258 L 548,268 L 698,278 L 705,392 L 598,386 L 476,368 Z' },
-      { key: 'han', label: '韩', cx: 576, cy: 438, color: '#bf6c3d', opacity: 0.36, d: 'M 518,376 L 668,386 L 672,464 L 524,458 Z' },
-      { key: 'qi', label: '齐', cx: 828, cy: 308, color: '#3b8291', opacity: 0.38, d: 'M 712,202 L 932,178 L 952,268 L 882,372 L 718,352 Z' },
-      { key: 'yan', label: '燕', cx: 765, cy: 112, color: '#4f6888', opacity: 0.36, d: 'M 642,72 L 918,62 L 892,155 L 795,168 L 655,176 Z' },
-      { key: 'chu', label: '楚', cx: 678, cy: 562, color: '#8a4940', opacity: 0.36, d: 'M 458,476 L 935,455 L 932,678 L 462,675 Z' }
+      { key: 'qin', label: '秦', cx: 282, cy: 372, color: '#9e362b', opacity: 0.42, d: 'M 156,278 L 288,256 L 396,282 L 452,320 L 470,392 L 458,426 L 372,452 L 262,458 L 202,444 L 150,418 Z' },
+      { key: 'zhao', label: '赵', cx: 564, cy: 192, color: '#588264', opacity: 0.36, d: 'M 440,132 L 566,110 L 668,132 L 686,200 L 650,268 L 564,280 L 478,264 L 436,198 Z' },
+      { key: 'wei', label: '魏', cx: 588, cy: 326, color: '#796592', opacity: 0.36, d: 'M 470,272 L 566,282 L 650,286 L 708,308 L 714,362 L 664,400 L 582,396 L 496,378 L 466,326 Z' },
+      { key: 'han', label: '韩', cx: 596, cy: 426, color: '#bf6c3d', opacity: 0.36, d: 'M 514,384 L 638,380 L 688,410 L 680,458 L 584,472 L 516,456 Z' },
+      { key: 'qi', label: '齐', cx: 828, cy: 252, color: '#3b8291', opacity: 0.38, d: 'M 694,240 L 772,198 L 846,174 L 910,180 L 934,196 L 916,220 L 864,246 L 854,294 L 812,318 L 736,308 Z' },
+      { key: 'yan', label: '燕', cx: 764, cy: 110, color: '#4f6888', opacity: 0.36, d: 'M 638,70 L 730,50 L 820,46 L 874,68 L 864,114 L 806,152 L 732,172 L 660,166 Z' },
+      { key: 'chu', label: '楚', cx: 658, cy: 578, color: '#8a4940', opacity: 0.36, d: 'M 446,466 L 600,452 L 752,452 L 860,468 L 918,506 L 922,594 L 864,666 L 730,700 L 592,694 L 468,642 L 432,554 Z' }
     ]
   };
 
