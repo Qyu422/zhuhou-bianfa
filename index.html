@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>诸侯纷争与变法运动 · AI赋能历史时空交互课件</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 顶部常驻极简抬头栏 -->
+  <header class="top-hud" id="top-hud">
+    <div class="hud-brand">
+      <span class="seal-stamp">史</span>
+      <span class="hud-course">中外历史纲要（上）· 第2课 · <b>诸侯纷争与变法运动</b></span>
+    </div>
+
+    <div class="hud-center-plaque">
+      <span class="diamond">◆</span>
+      <span class="plaque-title" id="hud-plaque-title">开卷 · 东周大变革导览</span>
+      <span class="diamond">◆</span>
+    </div>
+
+    <div class="hud-tools">
+      <div id="hud-dynamic-tools" style="display:flex;gap:8px;align-items:center;"></div>
+      <button class="hud-chip" id="btn-sound" title="开关古琴编钟泛音">♪ 雅乐</button>
+      <button class="hud-chip" id="btn-fullscreen" title="全屏授课">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <!-- 右侧燕云式常驻模块导航轨 -->
+  <nav class="right-rail" aria-label="课件章节导航">
+    <button class="rail-btn active" data-rail="0">
+      <span class="r-main">开卷</span>
+      <span class="r-sub">导览</span>
+    </button>
+    <div class="rail-sep"></div>
+    <button class="rail-btn" data-rail="1">
+      <span class="r-main">舆图</span>
+      <span class="r-sub">列国时空</span>
+    </button>
+    <div class="rail-sep"></div>
+    <button class="rail-btn" data-rail="2">
+      <span class="r-main">变法</span>
+      <span class="r-sub">咸阳潜入</span>
+    </button>
+    <div class="rail-sep"></div>
+    <button class="rail-btn" data-rail="3">
+      <span class="r-main">论道</span>
+      <span class="r-sub">稷下争鸣</span>
+    </button>
+    <div class="rail-sep"></div>
+    <button class="rail-btn" data-rail="4">
+      <span class="r-main">梳理</span>
+      <span class="r-sub">曲线试剑</span>
+    </button>
+  </nav>
+
+  <!-- ==================== 卷首 · 开卷封面 (Act 0) ==================== -->
+  <section class="act-view active" id="act-0">
+    <div class="hero-bg"></div>
+    <div class="hero-shade"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">◇ 统编版高一历史必修 · 第一单元 · 第二课</div>
+      <h1 class="hero-title">诸侯纷争与变法运动</h1>
+      <p class="hero-subtitle">
+        公元前770 — 前221年 · 从繻葛射王、九鼎僭礼，到铁犁破土、商君立木，再到稷下学宫百家争鸣——沉浸式踏入五百年社会大转型现场。
+      </p>
+      <div class="hero-meta-row">
+        <span>授课教师：林琳</span>
+        <span>｜</span>
+        <span>核心素养：时空观念 · 史料实证 · 唯物史观 · 家国情怀</span>
+      </div>
+      <div class="hero-cta-row">
+        <button class="btn-primary-gold" data-go-act="1">开启东周时空舆图 →</button>
+        <button class="btn-ghost-gold" id="hero-open-artifacts">🏺 抢先检视三大出土文物</button>
+      </div>
+    </div>
+
+    <div class="hero-cards">
+      <button class="hero-card" data-go-act="1">
+        <div class="hc-kicker">第一幕 · 时空观念</div>
+        <div class="hc-title">列国纷争与华夏认同</div>
+        <div class="hc-desc">2.5D动态古舆图 · 射王中肩 · 三家分晋裂变 · 九鼎八簋证史</div>
+      </button>
+      <button class="hero-card" data-go-act="2">
+        <div class="hc-kicker">第二幕 · 全景潜入 &amp; 实物</div>
+        <div class="hc-title">经济发展与变法运动</div>
+        <div class="hc-desc">拖拽环视南门 · 决裂阡陌推演沙盘 · 商鞅方升拓片与人物问对</div>
+      </button>
+      <button class="hero-card" data-go-act="3">
+        <div class="hc-kicker">第三幕 · 历史人物活起来</div>
+        <div class="hc-title">孔子、老子与百家争鸣</div>
+        <div class="hc-desc">潜入临淄稷下学宫 · 寻访孔老墨韩诸子 · 四家同台策问辩政</div>
+      </button>
+      <button class="hero-card" data-go-act="4">
+        <div class="hc-kicker">第四幕 · 唯物史观闭环</div>
+        <div class="hc-title">变革曲线 · 总表 · 试剑</div>
+        <div class="hc-desc">五百年转型曲线 · 四重证据结构矩阵 · 课堂真题实战闯关</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 第一幕 · 列国时空古舆图 (Act 1) ==================== -->
+  <section class="act-view" id="act-1">
+    <div class="atlas-stage">
+      <!-- 左侧时代纪事宣纸面板 -->
+      <aside class="era-card" id="era-card"></aside>
+
+      <!-- 右侧可倾角古舆图 -->
+      <div class="atlas-viewport">
+        <div class="atlas-board tilted" id="atlas-board">
+          <svg id="eastzhou-map" aria-label="东周列国动态历史舆图"></svg>
+        </div>
+      </div>
+
+      <!-- 底部同步时间轴 -->
+      <div class="timeline-dock">
+        <button class="tl-play-btn" id="tl-play" title="自动推演五百年变局">▶</button>
+        <div class="tl-nodes" id="tl-nodes"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第二幕 · 潜入前356秦都南门 (Act 2) ==================== -->
+  <section class="act-view" id="act-2">
+    <div class="pano-wrapper" id="pano-xianyang">
+      <div class="pano-canvas" id="pano-xianyang-canvas">
+        <img class="pano-img" src="assets/scene_xianyang.jpg" alt="公元前356年南门变法全景">
+        <div class="pano-grade"></div>
+      </div>
+    </div>
+    <div class="scene-bottom-bar">
+      <div class="pano-hint-pill">✥ 按住鼠标左右拖拽环视城门与市井 · 点击发光 ◎ 标点对话人物或检视实物</div>
+      <button class="pano-action-btn" id="btn-xianyang-sandbox">🌾 打开“决裂阡陌”井田推演沙盘</button>
+    </div>
+  </section>
+
+  <!-- ==================== 第三幕 · 潜入临淄稷下学宫 (Act 3) ==================== -->
+  <section class="act-view" id="act-3">
+    <div class="pano-wrapper" id="pano-jixia">
+      <div class="pano-canvas" id="pano-jixia-canvas">
+        <img class="pano-img" src="assets/scene_jixia.jpg" alt="战国齐都临淄稷下学宫全景">
+        <div class="pano-grade"></div>
+      </div>
+    </div>
+    <div class="scene-bottom-bar">
+      <div class="pano-hint-pill">✥ 按住鼠标左右拖拽环视稷下讲堂 · 点击 ◎ 标点与先师诸子跨时空问对</div>
+      <button class="pano-action-btn" id="btn-jixia-debate">🔥 发起“稷下四家同台辩政”</button>
+    </div>
+  </section>
+
+  <!-- ==================== 第四幕 · 历史梳理与试剑 (Act 4) ==================== -->
+  <section class="act-view" id="act-4">
+    <div class="synth-stage">
+      <div class="synth-tabs">
+        <button class="synth-tab active" data-stab="curve">① 五百年大变革曲线</button>
+        <button class="synth-tab" data-stab="matrix">② 唯物史观四重证据总表</button>
+        <button class="synth-tab" data-stab="quiz">③ 课堂试剑（真题实战）</button>
+      </div>
+
+      <!-- 4A: 变革曲线 -->
+      <div class="synth-panel active" id="spanel-curve">
+        <div class="curve-header">
+          <h3>从平王东迁到百家争鸣：五个阶段，一条社会大转型上升曲线</h3>
+          <p>宗法分封旧秩序渐次崩解，封建土地私有、官僚集权与华夏大一统基因逐级孕育成熟</p>
+        </div>
+        <div class="curve-deck" id="curve-deck"></div>
+      </div>
+
+      <!-- 4B: 四维唯物史观总表 -->
+      <div class="synth-panel" id="spanel-matrix">
+        <div class="matrix-grid" id="matrix-grid"></div>
+        <div class="matrix-banner">
+          核心逻辑链：生产力决定生产关系（铁犁牛耕 → 井田瓦解） · 经济基础决定上层建筑（土地私有 → 商鞅变法） · 社会存在决定社会意识（大变革 → 百家争鸣）
+        </div>
+      </div>
+
+      <!-- 4C: 课堂试剑真题 -->
+      <div class="synth-panel" id="spanel-quiz">
+        <div class="quiz-container" id="quiz-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 通用宣纸/博物院模态层 -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div id="modal-holder" style="width:100%;display:flex;justify-content:center;"></div>
+  </div>
+
+  <!-- 底部 RPG 人物问对控制台 -->
+  <div class="npc-dialogue-dock" id="npc-dialogue-dock"></div>
+
+  <!-- 全局微尘粒子与暗角 -->
+  <canvas id="ambient-fx"></canvas>
+  <div class="vignette-overlay"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('hero-open-artifacts').addEventListener('click', function () {
+      const u = new URL(location.href);
+      // 直接触发第一幕文物检视按钮或模拟点击
+      document.querySelector('[data-rail="1"]').click();
+      setTimeout(() => {
+        const chips = document.querySelectorAll('#hud-dynamic-tools .hud-chip');
+        if (chips[1]) chips[1].click();
+      }, 60);
+    });
+  </script>
+</body>
+</html>
