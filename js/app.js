@@ -168,7 +168,7 @@
   /* 古图叠影：把宋刻《禹迹图》作为底卷压入沙盘 */
   function toggleAncient(force) {
     state.ancientOn = force === undefined ? !state.ancientOn : !!force;
-    if (atlasInstance) atlasInstance.setAncient(state.ancientOn, 0.9);
+    if (atlasInstance) atlasInstance.setAncient(state.ancientOn, 0.8);
     const cap = $('#ancient-caption');
     if (cap) cap.classList.toggle('show', state.ancientOn);
     SoundFX.chime(state.ancientOn ? 5 : 1, 0.05, 0.8);
