@@ -67,11 +67,13 @@
   })();
 
   /* ==================== 2. 全局状态 ==================== */
+  const isMobile = () => window.innerWidth <= 960;
+
   const state = {
     currentAct: 0,
-    currentEraIdx: 1, // 默认聚焦导入核心：前707 繻葛射王中肩（可随时点前770起推演）
+    currentEraIdx: 1,
     tlTimer: null,
-    tiltedMap: true,
+    tiltedMap: !isMobile(),
     visitedXianyang: new Set(),
     visitedJixia: new Set(),
     seenIntro2: false,
@@ -161,6 +163,7 @@
 
   function initAct1() {
     const svg = $('#eastzhou-map');
+    $('#atlas-board').classList.toggle('tilted', state.tiltedMap);
     atlasInstance = window.AtlasEngine.init(svg, (stateKey) => {
       SoundFX.chime(3, 0.05, 0.7);
       openStateModal(stateKey);
@@ -260,7 +263,7 @@
     `);
   }
 
-  /* ==================== 5. 全景拖拽引擎 (Act 2 & Act 3) ==================== */
+  /* ==================== 5. 全景拖拽引擎 (Act 2 & Act 3 · 兼容桌面鼠标与手机单指滑动) ==================== */
   function setupPanorama(wrapperEl, canvasEl) {
     let isDown = false;
     let startX = 0;
@@ -268,15 +271,15 @@
     let moved = false;
 
     function clampOffset(val) {
-      const vw = wrapperEl.clientWidth || (window.innerWidth - 82);
-      const cw = canvasEl.offsetWidth || Math.max(window.innerWidth * 1.42, 2280);
+      const vw = wrapperEl.clientWidth || window.innerWidth;
+      const cw = canvasEl.offsetWidth || Math.max(vw * 1.42, 1480);
       const minX = Math.min(0, vw - cw);
       return Math.max(minX, Math.min(0, val));
     }
 
     function centerInitial() {
-      const vw = wrapperEl.clientWidth || (window.innerWidth - 82);
-      const cw = canvasEl.offsetWidth || Math.max(window.innerWidth * 1.42, 2280);
+      const vw = wrapperEl.clientWidth || window.innerWidth;
+      const cw = canvasEl.offsetWidth || Math.max(vw * 1.42, 1480);
       offset = clampOffset((vw - cw) * 0.45);
       canvasEl.style.transform = `translate3d(${offset}px, 0, 0)`;
     }
@@ -287,9 +290,12 @@
       moved = false;
       startX = e.clientX - offset;
       wrapperEl.classList.add('dragging');
+      if (wrapperEl.setPointerCapture) {
+        try { wrapperEl.setPointerCapture(e.pointerId); } catch (_) {}
+      }
     });
 
-    window.addEventListener('pointermove', (e) => {
+    wrapperEl.addEventListener('pointermove', (e) => {
       if (!isDown) return;
       const nx = clampOffset(e.clientX - startX);
       if (Math.abs(nx - offset) > 3) moved = true;
@@ -297,11 +303,17 @@
       canvasEl.style.transform = `translate3d(${offset}px, 0, 0)`;
     });
 
-    window.addEventListener('pointerup', () => {
+    function endDrag(e) {
       if (!isDown) return;
       isDown = false;
       wrapperEl.classList.remove('dragging');
-    });
+      if (e && wrapperEl.releasePointerCapture) {
+        try { wrapperEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+    }
+
+    wrapperEl.addEventListener('pointerup', endDrag);
+    wrapperEl.addEventListener('pointercancel', endDrag);
 
     window.addEventListener('resize', () => {
       offset = clampOffset(offset);
@@ -586,17 +598,17 @@
   /* ---- B. 井田制瓦解与“决裂阡陌”交互推演沙盘 ---- */
   function openJingtianModal() {
     openParchmentModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-right:36px;">
+      <div class="modal-head-flex">
         <div>
           <span class="intro-badge">交互沙盘 · 唯物史观动态推演</span>
           <h3 class="intro-title" style="margin:8px 0 2px;">从“方里而井”到“决裂阡陌”：土地制度之变</h3>
         </div>
-        <button class="era-artifact-cta" id="jt-open-plow" style="width:auto;padding:8px 16px;">🐂 检视铁铧犁与牛鼻牺尊实物</button>
+        <button class="era-artifact-cta" id="jt-open-plow" style="width:auto;padding:8px 14px;">🐂 检视铁铧犁与牛鼻牺尊实物</button>
       </div>
 
-      <div style="display:flex;gap:10px;margin-bottom:18px;" id="jt-stage-btns">
+      <div class="jt-tabs-row" id="jt-stage-btns">
         ${DATA.jingtianStages.map((st, i) => `
-          <button class="q-pill ${i === state.jingtianStep ? 'active' : ''}" data-jti="${i}" style="flex:1;padding:10px;font-size:15px;">
+          <button class="q-pill ${i === state.jingtianStep ? 'active' : ''}" data-jti="${i}">
             ${st.era}
           </button>
         `).join('')}
@@ -655,7 +667,7 @@
         <span class="ps-label">《史记·商君列传》· 徙木立信</span>
         <p class="ps-quote">令既具，未布，恐民之不信，已乃立三丈之木于国都市南门，募民有能徙置北门者予十金。民怪之，莫敢徙。复曰“能徙者予五十金”。有一人徙之，辄予五十金，以明不欺。卒下令。</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;">
+      <div class="modal-grid-3">
         <div class="mc-item"><b>① 经济与阶级根源</b><p>铁犁牛耕推动井田瓦解、土地私有确立，新兴地主阶级要求废除奴隶主贵族世袭特权。</p></div>
         <div class="mc-item"><b>② 兼并战争现实压力</b><p>战国兼并惨烈，各国唯有“富国强兵”方能避免亡国灭种、进而在角逐中称雄。</p></div>
         <div class="mc-item"><b>③ 政治体制转型需求</b><p>打击宗法旧贵族势力，建立有利于君主集权的官僚与县制体系。</p></div>
@@ -669,15 +681,15 @@
   /* ---- D. 商鞅变法四维法令总卷 ---- */
   function openLawsModal() {
     openParchmentModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-right:36px;">
+      <div class="modal-head-flex">
         <div>
           <span class="intro-badge">商鞅变法（前356 / 前350）核心内容与评价</span>
           <h3 class="intro-title" style="margin:8px 0 0;">四维新法批阅卷 ＆ 史料实证探究</h3>
         </div>
-        <button class="era-artifact-cta" id="laws-to-fs" style="width:auto;padding:8px 16px;">🏺 检视“商鞅方升”与拓片</button>
+        <button class="era-artifact-cta" id="laws-to-fs" style="width:auto;padding:8px 14px;">🏺 检视“商鞅方升”与拓片</button>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px;">
+      <div class="modal-grid-2" style="margin-bottom:14px;">
         ${DATA.shangyangLaws.map(lw => `
           <div style="background:rgba(255,252,245,0.72);border:1px solid rgba(138,108,62,0.35);padding:14px 16px;">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
@@ -692,7 +704,7 @@
         `).join('')}
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div class="modal-grid-2">
         <div class="parchment-source-box" style="margin:0;">
           <span class="ps-label">材料八 · 《战国策·秦策一》</span>
           <p class="ps-quote" style="font-size:13.5px;">商君治秦，法令至行，公平无私，罚不讳强大，赏不私亲近，法及太子，黥劓其傅。期年之后，道不拾遗，民不妄取，兵革大强，诸侯畏惧。</p>
@@ -720,7 +732,7 @@
       <p style="font-size:13.5px;color:var(--ink-body);margin:8px 0 14px;">
         <b>史料解读：</b>农业与手工业（冶铁、青铜、漆器、丝织）的发展推动了区域商业大都会（如齐都临淄、赵都邯郸、魏都大梁）空前繁荣，大商人吕不韦、范蠡崛起。但列国政权割据也导致货币形制各异，客观呼唤未来大一统的市场整合：
       </p>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;">
+      <div class="modal-grid-4" style="text-align:center;">
         <div class="mc-item" style="border-left:none;border-top:3px solid #4c7d6e;">
           <svg viewBox="0 0 120 90" width="96" height="72"><path d="M22,22 Q62,16 98,28 L92,42 Q58,34 32,38 L28,66 A10,10 0 1,1 18,66 Z" fill="#6b7f69" stroke="#2f3b2e" stroke-width="2"/><circle cx="23" cy="72" r="4" fill="#efe5d0"/></svg>
           <b>齐 · 燕：刀币</b><p>源于渔猎实用青铜削刀，“齐法化”流行东方</p>
@@ -746,7 +758,7 @@
     openParchmentModal(`
       <span class="intro-badge">教学难点突破 · 社会存在决定社会意识</span>
       <h3 class="intro-title">百家争鸣因何而起？又带来何种深远意义？</h3>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px;">
+      <div class="modal-grid-2" style="margin-bottom:16px;">
         <div class="mc-item"><b>① 经济根源（根本原因）</b><p>铁犁牛耕推广，生产力飞跃，井田制崩溃，封建经济迅速兴起，为学术繁荣提供物质基础。</p></div>
         <div class="mc-item"><b>② 政治条件</b><p>分封宗法崩坏、列国争霸兼并激烈，各国统治者竞相礼贤下士（如齐国设稷下学宫），寻求治国强兵良策，舆论环境宽松。</p></div>
         <div class="mc-item"><b>③ 阶级基础</b><p>旧贵族没落，新兴地主阶级崛起；处于社会底层的<b>“士”阶层</b>空前活跃，纷纷著书立说干谒诸侯。</p></div>
@@ -769,14 +781,14 @@
     modalHolder.innerHTML = `
       <div class="dark-museum-modal">
         <button class="modal-close" style="color:var(--ivory)" title="关闭">✕</button>
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;padding-right:40px;">
           <span class="intro-badge">稷下辩政台 · 诸子活起来同台交锋</span>
           ${DATA.debates.map((d, i) => `
             <button class="hud-chip ${i === topicIdx ? 'active' : ''}" data-dbi="${i}">${d.topic}</button>
           `).join('')}
         </div>
 
-        <div style="padding:12px 18px;background:rgba(197,166,110,0.12);border-left:3px solid var(--gold-bright);font-family:var(--serif);font-size:17px;color:var(--gold-bright);">
+        <div style="padding:12px 16px;background:rgba(197,166,110,0.12);border-left:3px solid var(--gold-bright);font-family:var(--serif);font-size:16px;color:var(--gold-bright);">
           👑 列国国君策问：${db.rulerAsk}
         </div>
 
@@ -795,9 +807,9 @@
           `).join('')}
         </div>
 
-        <div style="background:linear-gradient(175deg,#f2e8d4,#e4d5b6);color:var(--ink-dark);padding:16px 20px;border:1px solid #b5955d;">
-          <div style="font-family:var(--serif);font-size:16px;font-weight:700;margin-bottom:10px;">${db.challenge.prompt}</div>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;" id="db-opts">
+        <div style="background:linear-gradient(175deg,#f2e8d4,#e4d5b6);color:var(--ink-dark);padding:15px 18px;border:1px solid #b5955d;">
+          <div style="font-family:var(--serif);font-size:15.5px;font-weight:700;margin-bottom:10px;">${db.challenge.prompt}</div>
+          <div class="db-opts-grid" id="db-opts">
             ${db.challenge.options.map((op, oi) => `<button class="quiz-opt" data-oi="${oi}" style="font-size:14px;padding:10px 12px;">${op}</button>`).join('')}
           </div>
           <div id="db-feedback" style="display:none;margin-top:10px;font-size:13.5px;color:var(--vermilion);font-weight:600;"></div>
@@ -886,8 +898,11 @@
       <div class="npc-body">
         <button class="modal-close" id="npc-close-btn" style="color:var(--ivory);top:12px;right:14px;">✕</button>
         <div class="npc-header">
-          <span class="npc-name">${cfg.name}</span>
-          <span class="npc-role">${cfg.role}</span>
+          <img class="npc-mobile-avatar" src="${cfg.portrait}" alt="${cfg.name}">
+          <div>
+            <div class="npc-name">${cfg.name}</div>
+            <div class="npc-role">${cfg.role}</div>
+          </div>
         </div>
         <p class="npc-speech" id="npc-speech-txt">${cfg.initialSpeech}</p>
         <div class="npc-note" id="npc-note-txt">${cfg.initialNote}</div>
