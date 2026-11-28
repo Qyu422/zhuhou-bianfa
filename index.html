@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>诸侯纷争与变法运动 · AI赋能历史时空交互课件</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -120,6 +120,13 @@
         <button class="tl-play-btn" id="tl-play" title="自动推演五百年变局">▶</button>
         <div class="tl-nodes" id="tl-nodes"></div>
       </div>
+
+      <!-- 古图图版说明（开启古图叠影时浮现） -->
+      <div class="ancient-caption" id="ancient-caption">
+        <b>宋刻《禹迹图》 · 已拟合入本舆图</b>
+        <span class="ac-meta">南宋绍兴六年（1136）刻石 · 西安碑林藏 · 计里画方</span>
+        <span class="ac-note">图上州名、河道皆宋人所绘，与课件示意之海岸对照可见测绘差异——用图先问年代与作者。</span>
+      </div>
     </div>
   </section>
 
@@ -196,9 +203,9 @@
   <canvas id="ambient-fx"></canvas>
   <div class="vignette-overlay"></div>
 
-  <script src="js/data.js?v=2"></script>
-  <script src="js/map.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/map.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
   <script>
     document.getElementById('hero-open-artifacts').addEventListener('click', function () {
       const u = new URL(location.href);

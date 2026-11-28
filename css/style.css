@@ -461,6 +461,46 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
 .huaxia-pulse { animation: hxBreath 4s ease-in-out infinite alternate; }
 @keyframes hxBreath { from { opacity: 0.65; } to { opacity: 1; } }
 
+/* ---- 古图叠影层：宋刻《禹迹图》金墨底卷 ---- */
+.ancient-ink { transition: opacity 0.85s ease; pointer-events: none; }
+.layer-coast,
+.layer-rivers { transition: opacity 0.7s ease; }
+#eastzhou-map.ancient-on .layer-coast { opacity: 0.12; }
+#eastzhou-map.ancient-on .layer-rivers { opacity: 0.16; }
+#eastzhou-map.ancient-on .atlas-mtns { opacity: 0.12; }
+
+/* 古图图版说明条（仅古图模式显示） */
+.ancient-caption {
+  position: absolute;
+  right: 34px;
+  bottom: 104px;
+  max-width: 330px;
+  z-index: 22;
+  padding: 10px 14px 11px;
+  background: linear-gradient(160deg, rgba(28, 23, 17, 0.94), rgba(16, 13, 10, 0.96));
+  border: 1px solid rgba(197, 166, 110, 0.42);
+  border-left: 3px solid rgba(211, 176, 116, 0.85);
+  color: #d9cbaa;
+  font-size: 12px;
+  line-height: 1.65;
+  letter-spacing: 0.3px;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.ancient-caption.show { opacity: 1; transform: translateY(0); }
+.ancient-caption b {
+  display: block;
+  font-size: 12.5px;
+  color: #f0dcae;
+  letter-spacing: 1.5px;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+.ancient-caption .ac-meta { color: #9c8a6a; font-size: 11px; }
+.ancient-caption .ac-note { display: block; margin-top: 5px; color: #b9a884; }
+
 /* 左侧时代纪事悬浮面板 */
 .era-card {
   position: absolute;
@@ -1928,6 +1968,111 @@ button { font-family: inherit; cursor: pointer; color: inherit; background: none
   .hud-chip { padding: 4px 7px; font-size: 11px; }
   .synth-tab { font-size: 11.5px; padding: 7px 4px; letter-spacing: 0; }
   .hero-cards { grid-template-columns: 1fr; }
+}
+
+/* ==================== 古地图证史 · 图版检视馆 ==================== */
+.gm-badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #d8b471;
+  border: 1px solid rgba(197, 166, 110, 0.42);
+  padding: 3px 10px;
+  margin-bottom: 12px;
+}
+.gm-title {
+  font-size: 24px;
+  letter-spacing: 3px;
+  color: #f2e3bf;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.gm-lead {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #a99a7e;
+  margin: 0 0 20px;
+  max-width: 880px;
+}
+.gm-hero {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 20px;
+  border: 1px solid rgba(197, 166, 110, 0.26);
+  background: rgba(0, 0, 0, 0.34);
+  padding: 14px;
+}
+.gm-hero-img {
+  flex: 0 0 58%;
+  max-height: 46vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0a0907;
+}
+.gm-hero-img img {
+  max-width: 100%;
+  max-height: 46vh;
+  object-fit: contain;
+  filter: sepia(0.18) contrast(1.04);
+}
+.gm-hero-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.gm-hero-info h4 {
+  font-size: 17px;
+  color: #f0dcae;
+  letter-spacing: 2px;
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.gm-hero-info .gm-sub { font-size: 11.5px; color: #8d7c60; letter-spacing: 1px; margin-bottom: 12px; }
+.gm-hero-info p { font-size: 12.5px; line-height: 1.9; color: #b7a888; margin: 0 0 10px; }
+.gm-hero-info .gm-key {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #e3cda2;
+  border-left: 2px solid rgba(197, 166, 110, 0.6);
+  padding-left: 10px;
+}
+.gm-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.gm-plate {
+  position: relative;
+  border: 1px solid rgba(150, 122, 78, 0.34);
+  background: #120f0c;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.25s;
+  overflow: hidden;
+  text-align: left;
+}
+.gm-plate:hover { border-color: rgba(226, 196, 136, 0.85); transform: translateY(-2px); }
+.gm-plate.active { border-color: #e2c488; box-shadow: 0 0 0 1px rgba(226, 196, 136, 0.4); }
+.gm-plate-thumb {
+  height: 92px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0806;
+}
+.gm-plate-thumb img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(1.02); }
+.gm-plate-cap { padding: 7px 9px 8px; }
+.gm-plate-cap b { display: block; font-size: 12px; color: #e6d3ab; letter-spacing: 1px; font-weight: 600; }
+.gm-plate-cap span { font-size: 10.5px; color: #8a7a5f; }
+
+@media (max-width: 860px) {
+  .gm-hero { flex-direction: column; }
+  .gm-hero-img { flex: none; }
+}
+
+/* 窄屏：舆图说明改为不占位（信息可通过「古地图证史」图版查看） */
+@media (max-width: 900px), (max-height: 620px) {
+  .ancient-caption { display: none; }
 }
 
 /* 截图静态校验模式 */

@@ -182,11 +182,11 @@ window.AtlasEngine = (function () {
 
     /* 1. 海洋底图与经纬古格网 */
     svgEl.appendChild(el('rect', { x: 0, y: 0, width: 1200, height: 780, fill: 'url(#seaGrad)' }));
-    const coastRipple = el('path', { d: COAST_LAND, fill: 'none', stroke: 'rgba(130,165,180,0.12)', 'stroke-width': 22 });
+    const coastRipple = el('path', { d: COAST_LAND, fill: 'none', stroke: 'rgba(130,165,180,0.12)', 'stroke-width': 22, class: 'layer-coast' });
     svgEl.appendChild(coastRipple);
 
     /* 2. 大陆底图 */
-    svgEl.appendChild(el('path', { d: COAST_LAND, fill: 'url(#landGrad)', stroke: 'rgba(194,164,110,0.42)', 'stroke-width': 1.8 }));
+    svgEl.appendChild(el('path', { d: COAST_LAND, fill: 'url(#landGrad)', stroke: 'rgba(194,164,110,0.42)', 'stroke-width': 1.8, class: 'layer-coast' }));
 
     /* 古舆图方格网（计里画方） */
     const gridG = el('g', { opacity: '0.09' });
@@ -212,10 +212,21 @@ window.AtlasEngine = (function () {
     });
     svgEl.appendChild(mtnG);
 
-    /* 4. 动态图层容器 */
+    /* 4. 宋刻《禹迹图》金墨叠影层（拟合至本沙盘坐标系） */
+    const ancientImg = el('image', {
+      href: 'assets/ancient_yujitu.png',
+      x: 0, y: 0, width: 1200, height: 780,
+      preserveAspectRatio: 'none',
+      class: 'ancient-ink', opacity: '0'
+    });
+    /* 兼容旧版内核（希沃/安卓大屏）的 xlink 引用 */
+    ancientImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', 'assets/ancient_yujitu.png');
+    svgEl.appendChild(ancientImg);
+
+    /* 5. 动态图层容器 */
     const huaxiaG = el('g', { id: 'layer-huaxia' });
     const polyG   = el('g', { id: 'layer-polys' });
-    const riverG  = el('g', { id: 'layer-rivers' });
+    const riverG  = el('g', { id: 'layer-rivers', class: 'layer-rivers' });
     const wallG   = el('g', { id: 'layer-walls' });
     const eventG  = el('g', { id: 'layer-events' });
     const cityG   = el('g', { id: 'layer-cities' });
@@ -390,7 +401,14 @@ window.AtlasEngine = (function () {
       });
     }
 
-    return { renderEra };
+    return {
+      renderEra,
+      /* 古图叠影：on 为开关，ink 为墨色浓淡（0~1） */
+      setAncient(on, ink = 1) {
+        ancientImg.setAttribute('opacity', on ? String(ink) : '0');
+        svgEl.classList.toggle('ancient-on', !!on);
+      }
+    };
   }
 
   return { init };

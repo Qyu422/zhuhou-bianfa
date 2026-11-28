@@ -74,6 +74,7 @@
     currentEraIdx: 1,
     tlTimer: null,
     tiltedMap: !isMobile(),
+    ancientOn: false,
     visitedXianyang: new Set(),
     visitedJixia: new Set(),
     seenIntro2: false,
@@ -132,7 +133,13 @@
       btnTilt.classList.toggle('active', state.tiltedMap);
 
       const btnArt = mkChip('🏺 礼器与文物馆 (3)', () => openArtifactModal('ding'));
-      box.append(btnTilt, btnArt);
+
+      const btnAncient = mkChip(state.ancientOn ? '🗺 收起宋刻禹迹图' : '🗺 叠映宋刻禹迹图', () => toggleAncient());
+      btnAncient.classList.toggle('active', state.ancientOn);
+
+      const btnMaps = mkChip('📜 古地图证史 (5)', () => openAncientMapModal());
+
+      box.append(btnTilt, btnAncient, btnMaps, btnArt);
     } else if (act === 2) {
       const btnIntro = mkChip('📜 课标探究', () => openIntroModal(DATA.xianyangIntro));
       const btnArt = mkChip('🏺 检视变法实物', () => openArtifactModal('fangsheng'));
@@ -156,6 +163,16 @@
     b.textContent = label;
     b.addEventListener('click', onClick);
     return b;
+  }
+
+  /* 古图叠影：把宋刻《禹迹图》作为底卷压入沙盘 */
+  function toggleAncient(force) {
+    state.ancientOn = force === undefined ? !state.ancientOn : !!force;
+    if (atlasInstance) atlasInstance.setAncient(state.ancientOn, 0.9);
+    const cap = $('#ancient-caption');
+    if (cap) cap.classList.toggle('show', state.ancientOn);
+    SoundFX.chime(state.ancientOn ? 5 : 1, 0.05, 0.8);
+    updateHudTools();
   }
 
   /* ==================== 4. 第一幕：舆图与时间轴 ==================== */
@@ -450,6 +467,64 @@
       SoundFX.chime(4, 0.06, 0.8);
       closeModal();
     });
+  }
+
+  /* ---- 0. 古地图证史 · 图版检视馆 ---- */
+  function openAncientMapModal(startId) {
+    const maps = DATA.ancientMaps || [];
+    if (!maps.length) return;
+    let activeId = startId || maps[0].id;
+
+    modalHolder.innerHTML = `
+      <div class="dark-museum-modal">
+        <button class="modal-close" style="color:var(--ivory)" title="关闭">✕</button>
+        <span class="gm-badge">史料实证 · 古地图</span>
+        <h3 class="gm-title">五幅古地图里的“天下”</h3>
+        <p class="gm-lead">
+          从战国木板图、铜版陵园图，到汉初帛书地形图，再到宋人石刻的《禹迹图》《华夷图》——
+          中国人画地图，先画山川骨架，再标州县城邑，最后写进“华夷”与“疆理”的秩序。
+          看这五幅图，请始终追问三件事：<b>谁画的、什么时候画的、为什么画</b>。
+        </p>
+        <div class="gm-hero" id="gm-hero"></div>
+        <div class="gm-gallery" id="gm-gallery"></div>
+      </div>
+    `;
+    $('.modal-close', modalHolder).addEventListener('click', closeModal);
+    modalBackdrop.classList.add('open');
+
+    const heroBox = $('#gm-hero', modalHolder);
+    const galleryBox = $('#gm-gallery', modalHolder);
+
+    function paintHero() {
+      const m = maps.find(x => x.id === activeId) || maps[0];
+      heroBox.innerHTML = `
+        <div class="gm-hero-img"><img src="${m.img}" alt="${m.name}"></div>
+        <div class="gm-hero-info">
+          <h4>${m.name}</h4>
+          <div class="gm-sub">${m.era} · ${m.where}</div>
+          <p>${m.desc}</p>
+          <div class="gm-key">${m.key}</div>
+        </div>
+      `;
+      $$('.gm-plate', galleryBox).forEach(b => b.classList.toggle('active', b.dataset.mid === m.id));
+    }
+
+    galleryBox.innerHTML = maps.map(m => `
+      <button class="gm-plate${m.id === activeId ? ' active' : ''}" data-mid="${m.id}">
+        <span class="gm-plate-thumb"><img src="${m.img}" alt="${m.name}"></span>
+        <span class="gm-plate-cap"><b>${m.name}</b><span>${m.era.split(' · ')[0]}</span></span>
+      </button>
+    `).join('');
+
+    $$('.gm-plate', galleryBox).forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeId = btn.dataset.mid;
+        SoundFX.chime(2, 0.04, 0.6);
+        paintHero();
+      });
+    });
+
+    paintHero();
   }
 
   /* ---- A. 出土实物 3D 检视馆（让实物活起来） ---- */
@@ -1152,6 +1227,7 @@
     }
 
     if (qEra !== null) selectEra(Number(qEra));
+    if (params.get('ancient') === '1') toggleAncient(true);
     if (qTab) {
       const t = $(`.synth-tab[data-stab="${qTab}"]`);
       if (t) t.click();
@@ -1164,6 +1240,7 @@
       else if (qModal === 'shangyang') openShangyangDialogue();
       else if (qModal.startsWith('sage:')) openSageDialogue(qModal.split(':')[1]);
       else if (qModal === 'debate') openDebateModal(0);
+      else if (qModal === 'ancientmaps') openAncientMapModal();
       else if (qModal === 'intro2') openIntroModal(DATA.xianyangIntro);
     }
   }
